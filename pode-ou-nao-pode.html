@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brincadeira do pode ou não pode</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Comic Sans MS", "Comic Neue", "Trebuchet MS", sans-serif;
+    color: #1f2a44;
+    background: #cfe9ff;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .slide {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    padding: 3vh 10vw;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 3vh;
+  }
+
+  .slide.ativo { display: flex; }
+
+  h1 { font-size: min(6.5vw, 12vh); line-height: 1.1; }
+  h2 { font-size: min(4.2vw, 7.5vh); line-height: 1.2; }
+
+  .desenho { height: 52vh; max-width: 80vw; }
+
+  .linha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4vw;
+  }
+
+  .cartao {
+    background: white;
+    border: 1vh solid;
+    border-radius: 4vh;
+    padding: 2vh 3vw;
+    font-size: min(4vw, 7vh);
+    font-weight: bold;
+  }
+
+  .cartao span { display: block; font-size: min(9vw, 16vh); line-height: 1.2; }
+
+  .verde { border-color: #1e9e4a; color: #146c33; background: #e3fbe9; }
+  .vermelho { border-color: #d63031; color: #a51f20; background: #ffe5e5; }
+
+  /* a resposta fica escondida até a segunda vez que avançar */
+  .pergunta .cartao { display: none; }
+  .pergunta.revelada .cartao { display: block; }
+  .pergunta.revelada .desenho { max-width: 52vw; }
+
+  .pisca { animation: piscar 0.9s infinite; }
+  @keyframes piscar { 50% { opacity: 0.25; } }
+
+  .seta {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 7vw;
+    height: 7vw;
+    border: none;
+    border-radius: 50%;
+    background: #ff9f1a;
+    color: white;
+    font-size: 4vw;
+    cursor: pointer;
+    box-shadow: 0 0.8vh 0 #b96d00;
+  }
+
+  .seta:disabled { visibility: hidden; }
+  #voltar { left: 1.5vw; }
+  #avancar { right: 1.5vw; }
+  .pergunta h2 { font-size: min(3.8vw, 6.8vh); }
+  .pergunta .desenho { height: 46vh; }
+  .cartao { white-space: nowrap; }
+  .motivo { font-size: min(3vw, 5.4vh); font-weight: bold; min-height: 13vh; visibility: hidden; }
+  .revelada .motivo { visibility: visible; }
+</style>
+</head>
+<body>
+
+  <section class="slide">
+    <h1>Brincadeira do<br>pode ou não pode</h1>
+    <svg class="desenho" viewBox="0 0 400 260" role="img" aria-label="Duas crianças no computador">
+      <rect x="130" y="70" width="140" height="100" rx="10" fill="#1f2a44"/>
+      <rect x="140" y="80" width="120" height="80" rx="4" fill="#8fe3ff"/>
+      <polygon points="200,92 208,112 230,113 213,127 219,148 200,136 181,148 187,127 170,113 192,112" fill="#ffd23f"/>
+      <rect x="188" y="170" width="24" height="25" fill="#5b6b8c"/>
+      <rect x="20" y="195" width="360" height="18" rx="6" fill="#b5773f"/>
+      <rect x="150" y="183" width="100" height="12" rx="4" fill="#5b6b8c"/>
+      <g>
+        <path d="M30 195 Q30 135 70 135 Q110 135 110 195 Z" fill="#7b61ff"/>
+        <circle cx="70" cy="100" r="36" fill="#f2b98f"/>
+        <path d="M34 98 Q36 55 72 60 Q108 58 106 98 Q85 72 34 98 Z" fill="#4a2c17"/>
+        <circle cx="58" cy="102" r="4" fill="#1f2a44"/>
+        <circle cx="84" cy="102" r="4" fill="#1f2a44"/>
+        <path d="M57 116 Q71 129 85 116" stroke="#1f2a44" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+      <g>
+        <path d="M290 195 Q290 135 330 135 Q370 135 370 195 Z" fill="#ff6b81"/>
+        <circle cx="292" cy="92" r="17" fill="#2b1a10"/>
+        <circle cx="368" cy="92" r="17" fill="#2b1a10"/>
+        <circle cx="330" cy="100" r="36" fill="#a9704c"/>
+        <path d="M294 96 Q298 58 330 62 Q362 58 366 96 Q345 76 294 96 Z" fill="#2b1a10"/>
+        <circle cx="317" cy="102" r="4" fill="#1f2a44"/>
+        <circle cx="343" cy="102" r="4" fill="#1f2a44"/>
+        <path d="M316 116 Q330 129 344 116" stroke="#1f2a44" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="slide">
+    <h2>Ensinar de forma rápida a pedir ajuda e a respeitar os limites do que pode clicar, seguido de prática simples.</h2>
+    <svg class="desenho" viewBox="0 0 400 260" role="img" aria-label="Criança levantando a mão para pedir ajuda">
+      <path d="M130 260 Q130 165 200 165 Q270 165 270 260 Z" fill="#2fb7a0"/>
+      <path d="M250 195 Q300 160 295 80" stroke="#2fb7a0" stroke-width="28" fill="none" stroke-linecap="round"/>
+      <circle cx="295" cy="62" r="22" fill="#f2b98f"/>
+      <g stroke="#f2b98f" stroke-width="9" stroke-linecap="round">
+        <path d="M280 52 L272 28"/>
+        <path d="M291 45 L289 18"/>
+        <path d="M303 45 L307 20"/>
+        <path d="M312 54 L324 34"/>
+      </g>
+      <circle cx="200" cy="105" r="55" fill="#f2b98f"/>
+      <path d="M145 105 Q145 42 200 46 Q258 44 255 105 Q225 66 145 105 Z" fill="#6b3f1d"/>
+      <circle cx="181" cy="108" r="6" fill="#1f2a44"/>
+      <circle cx="219" cy="108" r="6" fill="#1f2a44"/>
+      <path d="M180 130 Q200 148 220 130" stroke="#1f2a44" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="85" cy="80" r="45" fill="white"/>
+      <polygon points="105,118 145,135 120,105" fill="white"/>
+      <text x="85" y="102" font-size="65" font-weight="bold" text-anchor="middle" fill="#ff9f1a">?</text>
+    </svg>
+  </section>
+
+  <section class="slide">
+    <h2>Você fala uma situação e eles levantam o polegar para cima (Pode!) ou polegar para baixo (Não pode!):</h2>
+    <div class="linha">
+      <div class="cartao verde"><span>👍</span>Pode!</div>
+      <div class="cartao vermelho"><span>👎</span>Não pode!</div>
+    </div>
+  </section>
+
+  <section class="slide pergunta">
+    <h2>Jogar o joguinho que o professor ou a professora abriu para mim?</h2>
+    <div class="linha">
+      <svg class="desenho" viewBox="0 0 400 260" role="img" aria-label="Professor mostrando um jogo no computador">
+        <path d="M20 260 Q20 140 80 140 Q140 140 140 260 Z" fill="#3f7ee8"/>
+        <circle cx="80" cy="90" r="45" fill="#c98d63"/>
+        <path d="M35 88 Q35 38 82 40 Q128 40 125 88 Q100 60 35 88 Z" fill="#2b1a10"/>
+        <g stroke="#1f2a44" stroke-width="4" fill="none">
+          <circle cx="63" cy="92" r="13"/>
+          <circle cx="99" cy="92" r="13"/>
+          <path d="M76 92 L86 92"/>
+          <path d="M62 114 Q80 128 98 114" stroke-linecap="round"/>
+        </g>
+        <path d="M115 185 Q145 190 175 145" stroke="#3f7ee8" stroke-width="24" fill="none" stroke-linecap="round"/>
+        <circle cx="178" cy="140" r="14" fill="#c98d63"/>
+        <rect x="185" y="50" width="200" height="145" rx="12" fill="#1f2a44"/>
+        <rect x="197" y="62" width="176" height="121" rx="5" fill="#8fe3ff"/>
+        <rect x="197" y="150" width="176" height="33" fill="#57c26b"/>
+        <circle cx="240" cy="132" r="18" fill="#ff6b81"/>
+        <polygon points="320,78 328,98 350,99 333,112 339,133 320,121 301,133 307,112 290,99 312,98" fill="#ffd23f"/>
+        <rect x="270" y="195" width="30" height="30" fill="#5b6b8c"/>
+        <rect x="235" y="222" width="100" height="12" rx="6" fill="#5b6b8c"/>
+      </svg>
+      <div class="cartao verde"><span>👍</span>PODE!</div>
+    </div>
+    <p class="motivo">(Esse a gente já sabe que é seguro!)</p>
+  </section>
+
+  <section class="slide pergunta">
+    <h2>Apareceu uma janela piscando dizendo 'VOCÊ GANHOU UM CELULAR GRÁTIS!'. Clicar nela?</h2>
+    <div class="linha">
+      <svg class="desenho" viewBox="0 0 400 260" role="img" aria-label="Tela de computador com um botão piscando">
+        <rect x="30" y="10" width="340" height="215" rx="14" fill="#1f2a44"/>
+        <rect x="44" y="24" width="312" height="187" rx="6" fill="#fff1b8"/>
+        <rect x="185" y="225" width="30" height="22" fill="#5b6b8c"/>
+        <rect x="140" y="245" width="120" height="12" rx="6" fill="#5b6b8c"/>
+        <rect x="170" y="38" width="60" height="98" rx="10" fill="#1f2a44"/>
+        <rect x="176" y="48" width="48" height="74" rx="3" fill="#8fe3ff"/>
+        <circle cx="200" cy="129" r="4" fill="white"/>
+        <g class="pisca">
+          <rect x="48" y="146" width="304" height="52" rx="26" fill="#ff3b6b"/>
+          <text x="200" y="179" font-size="15.5" font-weight="bold" text-anchor="middle" fill="white">VOCÊ GANHOU UM CELULAR GRÁTIS!</text>
+          <g stroke="#ff9f1a" stroke-width="7" stroke-linecap="round">
+            <path d="M110 55 L132 68"/>
+            <path d="M100 98 L128 98"/>
+            <path d="M290 55 L268 68"/>
+            <path d="M300 98 L272 98"/>
+          </g>
+        </g>
+      </svg>
+      <div class="cartao vermelho"><span>👎</span>NÃO PODE!</div>
+    </div>
+    <p class="motivo">(É armadilha! Ninguém dá presente de graça na internet)</p>
+  </section>
+
+  <section class="slide pergunta">
+    <h2>Um estranho mandou mensagem no joguinho perguntando qual é o nome da minha escola. Responder?</h2>
+    <div class="linha">
+      <svg class="desenho" viewBox="0 0 400 260" role="img" aria-label="Mensagem de um estranho no joguinho"><rect x="20" y="40" width="220" height="160" rx="12" fill="#1f2a44"/><rect x="31" y="51" width="198" height="138" rx="5" fill="#8fe3ff"/><rect x="116.0" y="200" width="28" height="22" rx="0" fill="#5b6b8c"/><rect x="75.0" y="220" width="110" height="12" rx="6" fill="#5b6b8c"/><rect x="45" y="70" width="170" height="75" rx="16" fill="white"/><path d="M185 143 L215 170 L165 143 Z" fill="white"/><text x="130" y="102" font-size="20" font-weight="bold" text-anchor="middle" fill="#1f2a44">Qual é o nome</text><text x="130" y="128" font-size="20" font-weight="bold" text-anchor="middle" fill="#1f2a44">da sua escola?</text><path d="M260 245 Q260 140 320 140 Q380 140 380 245 Z" fill="#3b3f52"/><circle cx="320" cy="100" r="46" fill="#3b3f52"/><circle cx="320" cy="108" r="30" fill="#6c7189"/><text x="320" y="123" font-size="44" font-weight="bold" text-anchor="middle" fill="white">?</text></svg>
+      <div class="cartao vermelho"><span>👎</span>NÃO PODE!</div>
+    </div>
+    <p class="motivo">(A gente nunca conta onde mora ou estuda para estranhos)</p>
+  </section>
+
+  <section class="slide pergunta">
+    <h2>Apareceu uma tela estranha que eu não entendi e eu tirar a mão do mouse e chamar o professor?</h2>
+    <div class="linha">
+      <svg class="desenho" viewBox="0 0 400 260" role="img" aria-label="Criança chamando o professor diante de uma tela estranha"><rect x="15" y="50" width="190" height="145" rx="12" fill="#1f2a44"/><rect x="26" y="61" width="168" height="123" rx="5" fill="#d9c8ff"/><rect x="96.0" y="195" width="28" height="22" rx="0" fill="#5b6b8c"/><rect x="55.0" y="215" width="110" height="12" rx="6" fill="#5b6b8c"/><text x="110" y="148" font-size="60" font-weight="bold" text-anchor="middle" fill="#7b2ff7">?!#</text><path d="M335 150 Q372 120 365 55" stroke="#2fb7a0" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="365" cy="45" r="18" fill="#f2b98f"/><path d="M235 245 Q235 160 290 160 Q345 160 345 245 Z" fill="#2fb7a0"/><circle cx="290" cy="115" r="40" fill="#f2b98f"/><path d="M250 115 Q252 67 290 72 Q330 69 330 115 Q308 88 250 115 Z" fill="#6b3f1d"/><circle cx="276" cy="116" r="5" fill="#1f2a44"/><circle cx="304" cy="116" r="5" fill="#1f2a44"/><path d="M276 131 Q290 144 304 131" stroke="#1f2a44" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="cartao verde"><span>👍</span>PODE!</div>
+    </div>
+    <p class="motivo">(Perfeito! Chamar um adulto é o superpoder número 1)</p>
+  </section>
+
+  <section class="slide pergunta">
+    <h2>Bater forte no teclado ou puxar o fio do mouse quando o jogo demorar para carregar?</h2>
+    <div class="linha">
+      <svg class="desenho" viewBox="0 0 400 260" role="img" aria-label="Mão batendo forte no teclado e puxando o fio do mouse"><rect x="30" y="150" width="250" height="80" rx="12" fill="#5b6b8c"/><rect x="45" y="163" width="22" height="15" rx="3" fill="white"/><rect x="74" y="163" width="22" height="15" rx="3" fill="white"/><rect x="103" y="163" width="22" height="15" rx="3" fill="white"/><rect x="132" y="163" width="22" height="15" rx="3" fill="white"/><rect x="161" y="163" width="22" height="15" rx="3" fill="white"/><rect x="190" y="163" width="22" height="15" rx="3" fill="white"/><rect x="219" y="163" width="22" height="15" rx="3" fill="white"/><rect x="248" y="163" width="22" height="15" rx="3" fill="white"/><rect x="45" y="184" width="22" height="15" rx="3" fill="white"/><rect x="74" y="184" width="22" height="15" rx="3" fill="white"/><rect x="103" y="184" width="22" height="15" rx="3" fill="white"/><rect x="132" y="184" width="22" height="15" rx="3" fill="white"/><rect x="161" y="184" width="22" height="15" rx="3" fill="white"/><rect x="190" y="184" width="22" height="15" rx="3" fill="white"/><rect x="219" y="184" width="22" height="15" rx="3" fill="white"/><rect x="248" y="184" width="22" height="15" rx="3" fill="white"/><rect x="45" y="205" width="22" height="15" rx="3" fill="white"/><rect x="74" y="205" width="22" height="15" rx="3" fill="white"/><rect x="103" y="205" width="22" height="15" rx="3" fill="white"/><rect x="132" y="205" width="22" height="15" rx="3" fill="white"/><rect x="161" y="205" width="22" height="15" rx="3" fill="white"/><rect x="190" y="205" width="22" height="15" rx="3" fill="white"/><rect x="219" y="205" width="22" height="15" rx="3" fill="white"/><rect x="248" y="205" width="22" height="15" rx="3" fill="white"/><rect x="105" y="40" width="55" height="80" rx="24" fill="#f2b98f"/><rect x="115" y="10" width="35" height="45" rx="6" fill="#7b61ff"/><path d="M75 115 L55 100" stroke="#ff9f1a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 115 L212 100" stroke="#ff9f1a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M132 128 L132 142" stroke="#ff9f1a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="315" y="150" width="55" height="80" rx="27" fill="#5b6b8c"/><path d="M342 150 Q350 110 300 90 Q260 70 290 25" stroke="#1f2a44" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 40 L292 22 L310 20" stroke="#1f2a44" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="cartao vermelho"><span>👎</span>NÃO PODE!</div>
+    </div>
+    <p class="motivo">(Tem que ter paciência e cuidar bem do computador)</p>
+  </section>
+
+  <section class="slide pergunta">
+    <h2>Digitar a senha do celular da minha mãe ou do meu pai num site desconhecido?</h2>
+    <div class="linha">
+      <svg class="desenho" viewBox="0 0 400 260" role="img" aria-label="Celular e site desconhecido pedindo a senha"><rect x="30" y="30" width="110" height="200" rx="20" fill="#1f2a44"/><rect x="40" y="52" width="90" height="150" rx="6" fill="#8fe3ff"/><circle cx="85" cy="216" r="7" fill="white"/><path d="M65 115 V100 Q65 80 85 80 Q105 80 105 100 V115" stroke="#1f2a44" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="60" y="112" width="50" height="42" rx="8" fill="#ffd23f"/><circle cx="85" cy="132" r="6" fill="#1f2a44"/><rect x="180" y="50" width="200" height="150" rx="12" fill="#1f2a44"/><rect x="191" y="61" width="178" height="128" rx="5" fill="white"/><rect x="266.0" y="200" width="28" height="22" rx="0" fill="#5b6b8c"/><rect x="225.0" y="220" width="110" height="12" rx="6" fill="#5b6b8c"/><text x="280" y="100" font-size="19" font-weight="bold" text-anchor="middle" fill="#a51f20">Site desconhecido</text><rect x="205" y="120" width="150" height="40" rx="8" fill="#eef1f7"/><text x="280" y="150" font-size="30" font-weight="bold" text-anchor="middle" fill="#1f2a44">* * * *</text></svg>
+      <div class="cartao vermelho"><span>👎</span>NÃO PODE!</div>
+    </div>
+    <p class="motivo">(Senha é segredo de adulto)</p>
+  </section>
+
+  <section class="slide pergunta">
+    <h2>Mandar foto minha ou da minha casa para alguém que eu não conheço na internet?</h2>
+    <div class="linha">
+      <svg class="desenho" viewBox="0 0 400 260" role="img" aria-label="Foto de criança e casa sendo enviada para um desconhecido"><rect x="20" y="45" width="175" height="180" rx="10" fill="white"/><rect x="32" y="57" width="151" height="130" rx="4" fill="#cfe9ff"/><path d="M105 130 L140 98 L175 130 Z" fill="#d63031"/><rect x="115" y="130" width="50" height="45" rx="0" fill="#ffd23f"/><circle cx="72" cy="112" r="24" fill="#a9704c"/><path d="M42 187 Q42 138 72 138 Q102 138 102 187 Z" fill="#ff6b81"/><circle cx="64" cy="111" r="3" fill="#1f2a44"/><circle cx="80" cy="111" r="3" fill="#1f2a44"/><path d="M63 121 Q72 129 81 121" stroke="#1f2a44" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M205 130 H260" stroke="#1f2a44" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M244 112 L265 130 L244 148" stroke="#1f2a44" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="330" cy="125" r="52" fill="#6c7189"/><path d="M270 230 Q270 165 330 165 Q390 165 390 230 Z" fill="#6c7189"/><text x="330" y="150" font-size="68" font-weight="bold" text-anchor="middle" fill="white">?</text></svg>
+      <div class="cartao vermelho"><span>👎</span>NÃO PODE!</div>
+    </div>
+    <p class="motivo">(Fotos são só para a família e amigos de verdade)</p>
+  </section>
+
+  <section class="slide pergunta">
+    <h2>Pedir ajuda para os pais antes de baixar um jogo novo no computador de casa?</h2>
+    <div class="linha">
+      <svg class="desenho" viewBox="0 0 400 260" role="img" aria-label="Criança pedindo permissão aos pais antes de baixar um jogo"><path d="M10 225 Q10 140 65 140 Q120 140 120 225 Z" fill="#3f7ee8"/><circle cx="65" cy="95" r="40" fill="#c98d63"/><path d="M25 95 Q27 47 65 52 Q105 49 105 95 Q83 68 25 95 Z" fill="#2b1a10"/><circle cx="51" cy="96" r="5" fill="#1f2a44"/><circle cx="79" cy="96" r="5" fill="#1f2a44"/><path d="M51 111 Q65 124 79 111" stroke="#1f2a44" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 260 Q115 175 170 175 Q225 175 225 260 Z" fill="#ff9f1a"/><circle cx="170" cy="130" r="40" fill="#c98d63"/><path d="M130 130 Q132 82 170 87 Q210 84 210 130 Q188 103 130 130 Z" fill="#4a2c17"/><circle cx="156" cy="131" r="5" fill="#1f2a44"/><circle cx="184" cy="131" r="5" fill="#1f2a44"/><path d="M156 146 Q170 159 184 146" stroke="#1f2a44" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="240" y="80" width="150" height="120" rx="12" fill="#1f2a44"/><rect x="251" y="91" width="128" height="98" rx="5" fill="#8fe3ff"/><rect x="301.0" y="200" width="28" height="22" rx="0" fill="#5b6b8c"/><rect x="260.0" y="220" width="110" height="12" rx="6" fill="#5b6b8c"/><path d="M315 105 V150" stroke="#1f2a44" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M295 132 L315 154 L335 132" stroke="#1f2a44" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M290 172 H340" stroke="#1f2a44" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="cartao verde"><span>👍</span>PODE!</div>
+    </div>
+    <p class="motivo">(Sempre tem que pedir permissão antes de baixar qualquer coisa)</p>
+  </section>
+
+  <section class="slide pergunta">
+    <h2>Sair clicando em um monte de botões coloridos sem ler ou sem saber o que é?</h2>
+    <div class="linha">
+      <svg class="desenho" viewBox="0 0 400 260" role="img" aria-label="Tela cheia de botões coloridos"><rect x="40" y="15" width="320" height="205" rx="12" fill="#1f2a44"/><rect x="51" y="26" width="298" height="183" rx="5" fill="white"/><rect x="186.0" y="220" width="28" height="22" rx="0" fill="#5b6b8c"/><rect x="145.0" y="240" width="110" height="12" rx="6" fill="#5b6b8c"/><rect x="70" y="45" width="110" height="38" rx="19" fill="#ff3b6b"/><rect x="210" y="40" width="120" height="38" rx="19" fill="#1e9e4a"/><rect x="80" y="100" width="80" height="38" rx="19" fill="#ff9f1a"/><rect x="180" y="95" width="150" height="38" rx="19" fill="#7b61ff"/><rect x="70" y="155" width="130" height="38" rx="19" fill="#3f7ee8"/><rect x="225" y="150" width="105" height="38" rx="19" fill="#ffd23f"/><path d="M250 112 L250 190 L270 172 L284 205 L300 198 L286 167 L312 166 Z" fill="white"/><path d="M250 112 L250 190 L270 172 L284 205 L300 198 L286 167 L312 166 Z" stroke="#1f2a44" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="cartao vermelho"><span>👎</span>NÃO PODE!</div>
+    </div>
+    <p class="motivo">(Clicar sem saber pode abrir coisas erradas)</p>
+  </section>
+
+  <section class="slide pergunta">
+    <h2>Desligar o computador direitinho no final da aula e deixar a cadeira arrumada?</h2>
+    <div class="linha">
+      <svg class="desenho" viewBox="0 0 400 260" role="img" aria-label="Computador desligado e cadeira arrumada"><rect x="30" y="50" width="190" height="140" rx="12" fill="#1f2a44"/><rect x="41" y="61" width="168" height="118" rx="5" fill="#3b3f52"/><rect x="111.0" y="190" width="28" height="22" rx="0" fill="#5b6b8c"/><rect x="70.0" y="210" width="110" height="12" rx="6" fill="#5b6b8c"/><circle cx="125" cy="120" r="32" fill="#1e9e4a"/><path d="M111 106 Q95 125 111 139 Q125 150 139 139 Q155 125 139 106" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M125 96 V120" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="222" width="380" height="14" rx="6" fill="#b5773f"/><rect x="270" y="60" width="80" height="90" rx="14" fill="#ff6b81"/><rect x="265" y="150" width="100" height="22" rx="8" fill="#d63031"/><path d="M278 172 V218" stroke="#1f2a44" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M352 172 V218" stroke="#1f2a44" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M232 30 L240 50 L262 51 L245 65 L251 86 L232 74 L213 86 L219 65 L202 51 L224 50 Z" fill="#ffd23f"/></svg>
+      <div class="cartao verde"><span>👍</span>PODE!</div>
+    </div>
+    <p class="motivo">(Coisa de super-herói da informática!)</p>
+  </section>
+
+  <button class="seta" id="voltar" aria-label="Voltar">◀</button>
+  <button class="seta" id="avancar" aria-label="Avançar">▶</button>
+
+<script>
+  const slides = document.querySelectorAll(".slide");
+  const voltar = document.getElementById("voltar");
+  const avancar = document.getElementById("avancar");
+  let atual = 0;
+  let revelada = false;
+
+  function desenhar() {
+    slides.forEach(function (slide, indice) {
+      slide.classList.toggle("ativo", indice === atual);
+      slide.classList.toggle("revelada", indice === atual && revelada);
+    });
+
+    const ehPergunta = slides[atual].classList.contains("pergunta");
+    voltar.disabled = atual === 0;
+    avancar.disabled = atual === slides.length - 1 && (!ehPergunta || revelada);
+  }
+
+  function proximo() {
+    // na pergunta, o primeiro avanço mostra a resposta
+    if (slides[atual].classList.contains("pergunta") && !revelada) {
+      revelada = true;
+    } else if (atual < slides.length - 1) {
+      atual++;
+      revelada = false;
+    }
+    desenhar();
+  }
+
+  function anterior() {
+    if (revelada) {
+      revelada = false;
+    } else if (atual > 0) {
+      atual--;
+    }
+    desenhar();
+  }
+
+  avancar.addEventListener("click", function () {
+    avancar.blur();
+    proximo();
+  });
+
+  voltar.addEventListener("click", function () {
+    voltar.blur();
+    anterior();
+  });
+
+  document.addEventListener("keydown", function (evento) {
+    const tecla = evento.key;
+
+    if (tecla === "ArrowRight" || tecla === " " || tecla === "PageDown") {
+      evento.preventDefault();
+      proximo();
+    }
+
+    if (tecla === "ArrowLeft" || tecla === "PageUp") {
+      evento.preventDefault();
+      anterior();
+    }
+
+    // a tecla F liga e desliga a tela cheia
+    if (tecla === "f" || tecla === "F") {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else {
+        document.documentElement.requestFullscreen();
+      }
+    }
+  });
+
+  desenhar();
+</script>
+</body>
+</html>
